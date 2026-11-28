@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Form | DubaiNest Realty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .form-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .form-container h1 {
+            color: #14213d;
+            margin-bottom: 10px;
+        }
+
+        .property-input {
+            width: 100%;
+            padding: 13px;
+            margin: 8px 0 18px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        .property-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .submit-property {
+            background: #c49a50;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .error-message {
+            color: #c0392b;
+            margin: 15px 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #14213d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+
+        <a href="{{ url_for('manage_properties') }}" class="back-link">
+            ← Back to Properties
+        </a>
+
+        <h1>
+            {% if property %}
+                Edit Property
+            {% else %}
+                Add New Property
+            {% endif %}
+        </h1>
+
+        <p>Enter the property details below.</p>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label class="property-label">Property Title *</label>
+            <input class="property-input" type="text" name="title"
+                   value="{{ property.title if property else '' }}" required>
+
+            <label class="property-label">Location *</label>
+            <input class="property-input" type="text" name="location"
+                   value="{{ property.location if property else '' }}" required>
+
+            <label class="property-label">Property Type *</label>
+            <select class="property-input" name="property_type" required>
+                <option value="">Select Property Type</option>
+                {% for item in ['Apartment', 'Villa', 'Penthouse', 'Townhouse'] %}
+                <option value="{{ item }}"
+                    {% if property and property.property_type == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label class="property-label">Price (AED) *</label>
+            <input class="property-input" type="number" name="price" min="1"
+                   value="{{ property.price if property else '' }}" required>
+
+            <label class="property-label">Bedrooms *</label>
+            <input class="property-input" type="number" name="bedrooms" min="0"
+                   value="{{ property.bedrooms if property else '' }}" required>
+
+            <label class="property-label">Bathrooms *</label>
+            <input class="property-input" type="number" name="bathrooms" min="0"
+                   value="{{ property.bathrooms if property else '' }}" required>
+
+            <label class="property-label">Property Description *</label>
+            <textarea class="property-input" name="description"
+                      rows="5" required>{{ property.description if property else '' }}</textarea>
+
+            <label class="property-label">Property Image URL (Optional)</label>
+            <input class="property-input" type="url" name="image_url"
+                   value="{{ property.image_url if property and property.image_url else '' }}"
+                   placeholder="https://example.com/image.jpg">
+
+            <button type="submit" class="submit-property">
+                {% if property %}
+                    Update Property
+                {% else %}
+                    Add Property
+                {% endif %}
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

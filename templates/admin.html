@@ -1,0 +1,624 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | DubaiNest Realty</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        /* ADMIN HEADER */
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .admin-action {
+            display: inline-block;
+            padding: 11px 20px;
+            background: #c49a50;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .admin-action:hover {
+            background: #a98038;
+        }
+
+        .logout-action {
+            background: #263746;
+        }
+
+        .logout-action:hover {
+            background: #101a24;
+        }
+
+
+        /* DASHBOARD STATISTICS */
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin: 35px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            border-left: 4px solid #c49a50;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card p {
+            color: #777;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .stat-card h2 {
+            font-size: 34px;
+            color: #101a24;
+            margin: 0;
+        }
+
+
+        /* MANAGEMENT BUTTON */
+
+        .management-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0 45px;
+        }
+
+
+        /* ENQUIRY SEARCH */
+
+        .enquiry-search-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .admin-search {
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .admin-search:focus {
+            border-color: #c49a50;
+            box-shadow: 0 0 0 3px rgba(196,154,80,0.12);
+        }
+
+        .enquiry-count {
+            color: #777;
+            font-size: 14px;
+        }
+
+
+        /* ENQUIRY TABLE */
+
+        .admin-table-wrapper {
+            overflow-x: auto;
+            margin-top: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            min-width: 900px;
+        }
+
+        .admin-table th {
+            background: #101a24;
+            color: white;
+            padding: 16px;
+            white-space: nowrap;
+        }
+
+        .admin-table td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            color: #444;
+            vertical-align: top;
+        }
+
+        .admin-table tr:hover {
+            background: #faf8f4;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+
+        /* DELETE BUTTON */
+
+        .delete-btn {
+            background: #b63b3b;
+            color: white;
+            padding: 9px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-btn:hover {
+            background: #922d2d;
+        }
+
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            padding: 35px;
+            margin-top: 25px;
+            border-radius: 10px;
+            color: #777;
+            text-align: center;
+        }
+
+        #noSearchResults {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #777;
+            text-align: center;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .admin-header {
+                align-items: flex-start;
+            }
+
+            .admin-header h3 {
+                width: 100%;
+                order: 3;
+            }
+
+            .admin-actions {
+                width: 100%;
+            }
+
+            .admin-action {
+                text-align: center;
+                flex: 1;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .enquiry-search-area {
+                align-items: flex-start;
+            }
+
+            .admin-search {
+                max-width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ======================================
+     HEADER
+====================================== -->
+
+<header class="navbar admin-header">
+
+    <div class="logo">
+        Dubai<span>Nest</span>
+    </div>
+
+    <h3>Admin Dashboard</h3>
+
+    <div class="admin-actions">
+
+        <a href="{{ url_for('home') }}"
+           class="admin-action">
+            View Website
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}"
+           class="admin-action logout-action">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+
+
+<!-- ======================================
+     DASHBOARD CONTENT
+====================================== -->
+
+<section class="properties">
+
+    <p class="section-tag">
+        MANAGEMENT PANEL
+    </p>
+
+    <h2>Dashboard Overview</h2>
+
+    <p class="section-description">
+        Monitor your property listings and customer enquiries.
+    </p>
+
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="admin-stats">
+
+        <div class="stat-card">
+
+            <p>Total Properties</p>
+
+            <h2>{{ total_properties }}</h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Total Enquiries</p>
+
+            <h2>{{ total_enquiries }}</h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Total Apartments</p>
+
+            <h2>{{ total_apartments }}</h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Total Villas</p>
+
+            <h2>{{ total_villas }}</h2>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <p>Total Penthouses</p>
+
+            <h2>{{ total_penthouses }}</h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MANAGEMENT SHORTCUTS -->
+
+    <div class="management-actions">
+
+        <a href="{{ url_for('manage_properties') }}"
+           class="admin-action">
+            Manage Properties
+        </a>
+
+        <a href="{{ url_for('add_property') }}"
+           class="admin-action">
+            + Add New Property
+        </a>
+
+    </div>
+
+
+
+    <!-- CUSTOMER ENQUIRIES -->
+
+    <p class="section-tag">
+        CUSTOMER ACTIVITY
+    </p>
+
+    <h2>Customer Enquiries</h2>
+
+    <p class="section-description">
+        Search, review and manage all customer enquiries.
+    </p>
+
+
+
+    <!-- SEARCH -->
+
+    <div class="enquiry-search-area">
+
+        <input
+            type="text"
+            id="enquirySearch"
+            class="admin-search"
+            placeholder="Search name, email, phone or message..."
+            autocomplete="off"
+        >
+
+        <p class="enquiry-count" id="enquiryCount">
+            Showing {{ enquiries|length }} enquiries
+        </p>
+
+    </div>
+
+
+
+    {% if enquiries %}
+
+
+    <!-- ENQUIRY TABLE -->
+
+    <div class="admin-table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Customer Name</th>
+
+                    <th>Email</th>
+
+                    <th>Phone</th>
+
+                    <th>Message</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="enquiryTable">
+
+                {% for enquiry in enquiries %}
+
+                <tr class="enquiry-row">
+
+                    <td>
+                        {{ enquiry['id'] }}
+                    </td>
+
+                    <td>
+                        {{ enquiry['customer_name'] }}
+                    </td>
+
+                    <td>
+                        {{ enquiry['email'] }}
+                    </td>
+
+                    <td>
+                        {{ enquiry['phone'] }}
+                    </td>
+
+                    <td>
+                        {{ enquiry['message'] }}
+                    </td>
+
+                    <td>
+
+                        <form
+                            method="POST"
+                            action="{{ url_for('delete_enquiry', enquiry_id=enquiry['id']) }}"
+                            onsubmit="return confirm('Are you sure you want to permanently delete this enquiry?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete-btn"
+                            >
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <div id="noSearchResults">
+
+        <h3>No Matching Enquiries Found</h3>
+
+        <p>Try searching with another name, email or phone number.</p>
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-state">
+
+        <h3>No Customer Enquiries Yet</h3>
+
+        <p>
+            New customer enquiries will appear here automatically.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+
+<!-- ======================================
+     FOOTER
+====================================== -->
+
+<footer>
+
+    <div class="logo">
+        Dubai<span>Nest</span>
+    </div>
+
+    <p>
+        Admin Management Panel | 2026
+    </p>
+
+</footer>
+
+
+
+<!-- ======================================
+     ENQUIRY SEARCH JAVASCRIPT
+====================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("enquirySearch");
+
+    const enquiryRows = document.querySelectorAll(".enquiry-row");
+
+    const noResults = document.getElementById("noSearchResults");
+
+    const enquiryCount = document.getElementById("enquiryCount");
+
+
+    if (searchInput) {
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+
+            enquiryRows.forEach(function (row) {
+
+                const rowText = row.textContent.toLowerCase();
+
+                if (rowText.includes(searchValue)) {
+
+                    row.style.display = "";
+
+                    visibleCount++;
+
+                } else {
+
+                    row.style.display = "none";
+
+                }
+
+            });
+
+
+            if (noResults) {
+
+                noResults.style.display =
+                    visibleCount === 0 ? "block" : "none";
+
+            }
+
+
+            if (enquiryCount) {
+
+                enquiryCount.textContent =
+                    "Showing " + visibleCount +
+                    " of " + enquiryRows.length + " enquiries";
+
+            }
+
+        });
+
+    }
+
+});
+
+</script>
+
+
+</body>
+
+</html>

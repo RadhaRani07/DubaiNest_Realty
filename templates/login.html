@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | DubaiNest Realty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<section class="contact">
+
+    <div class="logo">Dubai<span>Nest</span></div>
+
+    <p class="section-tag" style="margin-top:40px;">SECURE ACCESS</p>
+
+    <h2>Admin Login</h2>
+
+    <p>Sign in to manage customer enquiries.</p>
+
+    <form class="enquiry-form" method="POST">
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Admin Username"
+            required
+        >
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Admin Password"
+            required
+        >
+
+        <button type="submit" class="primary-btn">
+            Login to Dashboard
+        </button>
+
+        {% if error %}
+        <p style="color:#ff7777;">{{ error }}</p>
+        {% endif %}
+
+    </form>
+
+</section>
+
+</body>
+</html>

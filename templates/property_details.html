@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ property.title }} | DubaiNest Realty</title>
+
+    <meta name="description"
+          content="{{ property.title }} in {{ property.location }}. Explore property details and enquire with DubaiNest Realty.">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* PAGE BACKGROUND */
+
+        body {
+            background: #f8f7f4;
+        }
+
+        /* NAVIGATION */
+
+        .details-navbar {
+            padding: 20px 8%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .details-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #101a24;
+            text-decoration: none;
+        }
+
+        .details-logo span {
+            color: #c9a66b;
+        }
+
+        .back-button {
+            color: #101a24;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            color: #c9a66b;
+        }
+
+        /* MAIN CONTAINER */
+
+        .property-details-container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        /* IMAGE SECTION */
+
+        .details-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            overflow: hidden;
+            border-radius: 14px;
+            background: #e8e8e8;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.10);
+        }
+
+        .details-image {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: transform 0.6s ease;
+        }
+
+        .details-image-wrapper:hover .details-image {
+            transform: scale(1.03);
+        }
+
+        .image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to top,
+                rgba(0,0,0,0.35),
+                transparent 50%
+            );
+            pointer-events: none;
+        }
+
+        .image-label {
+            position: absolute;
+            top: 22px;
+            left: 22px;
+            background: #c9a66b;
+            color: white;
+            padding: 9px 17px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        /* PROPERTY INFORMATION */
+
+        .details-content {
+            padding: 35px 0;
+        }
+
+        .details-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e7e3dc;
+        }
+
+        .details-heading {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .details-type {
+            display: inline-block;
+            color: #a9874e;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .details-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            line-height: 1.25;
+            color: #17243a;
+            margin-bottom: 12px;
+        }
+
+        .details-location {
+            color: #777;
+            font-size: 15px;
+        }
+
+        .details-price-box {
+            background: white;
+            padding: 22px 28px;
+            border-radius: 10px;
+            border: 1px solid #eee7dc;
+            min-width: 220px;
+        }
+
+        .price-label {
+            color: #888;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .details-price {
+            font-size: 27px;
+            color: #b18a45;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        /* FEATURES */
+
+        .details-features {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+            margin: 35px 0;
+        }
+
+        .feature-box {
+            background: white;
+            padding: 25px 20px;
+            border: 1px solid #eee7dc;
+            border-radius: 10px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.07);
+            border-color: #c9a66b;
+        }
+
+        .feature-icon {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .feature-box strong {
+            display: block;
+            font-size: 21px;
+            color: #17243a;
+            margin-bottom: 5px;
+        }
+
+        .feature-box p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* DESCRIPTION */
+
+        .description-section {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            border: 1px solid #eee7dc;
+            margin-bottom: 30px;
+        }
+
+        .description-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #17243a;
+            margin-bottom: 18px;
+        }
+
+        .description-section p {
+            color: #666;
+            font-size: 15px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        /* ENQUIRY CTA */
+
+        .details-cta {
+            background: #101a24;
+            color: white;
+            padding: 35px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .details-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .details-cta p {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .enquiry-button {
+            display: inline-block;
+            padding: 15px 27px;
+            background: #c9a66b;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .enquiry-button:hover {
+            background: #a9874e;
+            transform: translateY(-3px);
+        }
+
+        /* FOOTER */
+
+        .details-footer {
+            background: #0a1119;
+            color: #aaaaaa;
+            padding: 25px 8%;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 768px) {
+
+            .details-navbar {
+                padding: 18px 5%;
+            }
+
+            .property-details-container {
+                margin: 35px auto;
+            }
+
+            .details-image-wrapper {
+                height: 350px;
+            }
+
+            .details-features {
+                gap: 12px;
+            }
+
+            .details-cta {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 550px) {
+
+            .details-navbar {
+                padding: 16px 5%;
+            }
+
+            .details-logo {
+                font-size: 22px;
+            }
+
+            .back-button {
+                font-size: 12px;
+            }
+
+            .property-details-container {
+                padding: 0 16px;
+                margin: 25px auto;
+            }
+
+            .details-image-wrapper {
+                height: 250px;
+                border-radius: 9px;
+            }
+
+            .image-label {
+                top: 14px;
+                left: 14px;
+                padding: 7px 12px;
+                font-size: 10px;
+            }
+
+            .details-content {
+                padding: 25px 0;
+            }
+
+            .details-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .details-heading {
+                min-width: 0;
+            }
+
+            .details-price-box {
+                width: 100%;
+            }
+
+            .details-features {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .feature-box {
+                padding: 18px;
+            }
+
+            .description-section {
+                padding: 23px;
+            }
+
+            .description-section h2 {
+                font-size: 23px;
+            }
+
+            .details-cta {
+                padding: 25px;
+            }
+
+            .details-cta h2 {
+                font-size: 22px;
+            }
+
+            .enquiry-button {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="details-navbar">
+
+        <a href="{{ url_for('home') }}" class="details-logo">
+            Dubai<span>Nest</span>
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-button">
+            ← Back to Home
+        </a>
+
+    </header>
+
+
+    <!-- PROPERTY DETAILS -->
+
+    <main class="property-details-container">
+
+        <!-- PROPERTY IMAGE -->
+
+        <div class="details-image-wrapper">
+
+            <div class="details-image"
+                 {% if property.image_url %}
+                 style="background-image: url('{{ property.image_url }}');"
+                 {% endif %}>
+            </div>
+
+            <div class="image-overlay"></div>
+
+            <span class="image-label">
+                {{ property.property_type }}
+            </span>
+
+        </div>
+
+
+        <!-- PROPERTY CONTENT -->
+
+        <section class="details-content">
+
+            <div class="details-top">
+
+                <div class="details-heading">
+
+                    <span class="details-type">
+                        {{ property.property_type }}
+                    </span>
+
+                    <h1>{{ property.title }}</h1>
+
+                    <p class="details-location">
+                        📍 {{ property.location }}
+                    </p>
+
+                </div>
+
+
+                <div class="details-price-box">
+
+                    <p class="price-label">
+                        Property Price
+                    </p>
+
+                    <div class="details-price">
+                        AED {{ "{:,}".format(property.price) }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROPERTY FEATURES -->
+
+            <div class="details-features">
+
+                <div class="feature-box">
+
+                    <div class="feature-icon">🛏️</div>
+
+                    <strong>
+                        {{ property.bedrooms }}
+                    </strong>
+
+                    <p>Bedrooms</p>
+
+                </div>
+
+
+                <div class="feature-box">
+
+                    <div class="feature-icon">🛁</div>
+
+                    <strong>
+                        {{ property.bathrooms }}
+                    </strong>
+
+                    <p>Bathrooms</p>
+
+                </div>
+
+
+                <div class="feature-box">
+
+                    <div class="feature-icon">🏡</div>
+
+                    <strong>
+                        {{ property.property_type }}
+                    </strong>
+
+                    <p>Property Type</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="description-section">
+
+                <h2>Property Description</h2>
+
+                <p>
+                    {{ property.description }}
+                </p>
+
+            </div>
+
+
+            <!-- ENQUIRY CTA -->
+
+            <div class="details-cta">
+
+                <div>
+
+                    <h2>Interested in This Property?</h2>
+
+                    <p>
+                        Contact our team to know more about this property.
+                    </p>
+
+                </div>
+
+                <a href="{{ url_for('home') }}#contact"
+                   class="enquiry-button">
+
+                    Enquire About This Property →
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="details-footer">
+
+        © 2026 DubaiNest Realty. All Rights Reserved.
+
+    </footer>
+
+</body>
+</html>

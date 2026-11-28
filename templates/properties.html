@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Properties | DubaiNest Realty</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .manage-container {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 25px;
+        }
+
+        .manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .manage-header h1 {
+            color: #14213d;
+        }
+
+        .add-property-btn {
+            background: #c49a50;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        .property-table th,
+        .property-table td {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .property-table th {
+            background: #14213d;
+            color: white;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .edit-btn {
+            background: #2878a5;
+        }
+
+        .delete-btn {
+            background: #c0392b;
+        }
+
+        .delete-form {
+            display: inline;
+        }
+
+        .empty-message {
+            padding: 25px;
+            background: #f5f5f5;
+            border-radius: 5px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #14213d;
+        }
+
+        @media (max-width: 700px) {
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="manage-container">
+
+        <a href="{{ url_for('admin_dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <div class="manage-header">
+            <h1>Manage Properties</h1>
+
+            <a href="{{ url_for('add_property') }}" class="add-property-btn">
+                + Add New Property
+            </a>
+        </div>
+
+        {% if properties %}
+
+        <div class="table-wrapper">
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Property</th>
+                        <th>Location</th>
+                        <th>Type</th>
+                        <th>Price (AED)</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for property in properties %}
+                    <tr>
+                        <td>{{ property.id }}</td>
+                        <td>{{ property.title }}</td>
+                        <td>{{ property.location }}</td>
+                        <td>{{ property.property_type }}</td>
+                        <td>{{ "{:,}".format(property.price) }}</td>
+                        <td>
+                            <a href="{{ url_for('edit_property', property_id=property.id) }}"
+                               class="edit-btn">
+                                Edit
+                            </a>
+
+                            <form action="{{ url_for('delete_property', property_id=property.id) }}"
+                                  method="POST"
+                                  class="delete-form"
+                                  onsubmit="return confirm('Are you sure you want to delete this property?');">
+
+                                <button type="submit" class="delete-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            <h3>No Properties Added Yet</h3>
+            <p>Click the Add New Property button to create your first listing.</p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
