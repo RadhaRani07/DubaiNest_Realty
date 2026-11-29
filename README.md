@@ -17,6 +17,30 @@ DubaiNest Realty is a modern, responsive real estate website designed to showcas
 - **Responsive Design:** User-friendly layout for desktop and mobile screens.
 - **SQLite Database:** Store property listings and customer enquiries.
 
+## 📸 Website Screenshots
+
+The following screenshots showcase the DubaiNest Realty website and its admin interface.
+
+### Homepage
+![Homepage](screenshots/Screenshot%202026-11-28%20225441.png)
+
+### Property Listings
+![Properties](screenshots/Screenshot%202026-11-28%20225500.png)
+
+### Property Details
+![Property Details](screenshots/Screenshot%202026-11-28%20225519.png)
+
+### Admin Login
+![Admin Login](screenshots/Screenshot%202026-11-28%20225536.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/Screenshot%202026-11-28%20225556.png)
+
+### Additional Website Screenshot
+![Website Screenshot](screenshots/Screenshot%202026-11-28%20225611.png)
+
+![Website Screenshot](screenshots/Screenshot%202026-11-28%20231024.png)
+
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
@@ -35,7 +59,17 @@ DubaiNest_Realty/
 │
 ├── app.py
 ├── requirements.txt
+├── README.md
 ├── .gitignore
+│
+├── screenshots/
+│   ├── Screenshot 2026-11-28 225441.png
+│   ├── Screenshot 2026-11-28 225500.png
+│   ├── Screenshot 2026-11-28 225519.png
+│   ├── Screenshot 2026-11-28 225536.png
+│   ├── Screenshot 2026-11-28 225556.png
+│   ├── Screenshot 2026-11-28 225611.png
+│   └── Screenshot 2026-11-28 231024.png
 │
 ├── static/
 │   ├── style.css
